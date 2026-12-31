@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Lab — Portfolio Showcase</title>
+<style>
+  :root {
+    --bg: #f5f7fa;
+    --card: #ffffff;
+    --border: #e3e6ea;
+    --text: #1a1d23;
+    --muted: #5b6270;
+    --accent: #2563eb;
+    --badge-bg: #eef2ff;
+    --badge-text: #3730a3;
+    --gap-bg: #fff4e5;
+    --gap-text: #9a5b00;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115;
+      --card: #171a21;
+      --border: #2a2e37;
+      --text: #e8eaed;
+      --muted: #9aa1ad;
+      --accent: #7aa2ff;
+      --badge-bg: #1e2340;
+      --badge-text: #b5c0ff;
+      --gap-bg: #2e2410;
+      --gap-text: #f0b955;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1115; --card: #171a21; --border: #2a2e37; --text: #e8eaed;
+    --muted: #9aa1ad; --accent: #7aa2ff; --badge-bg: #1e2340; --badge-text: #b5c0ff;
+    --gap-bg: #2e2410; --gap-text: #f0b955;
+  }
+  :root[data-theme="light"] {
+    --bg: #f5f7fa; --card: #ffffff; --border: #e3e6ea; --text: #1a1d23;
+    --muted: #5b6270; --accent: #2563eb; --badge-bg: #eef2ff; --badge-text: #3730a3;
+    --gap-bg: #fff4e5; --gap-text: #9a5b00;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  header { max-width: 1100px; margin: 0 auto; padding: 48px 24px 24px; }
+  header h1 { font-size: 28px; margin: 0 0 8px; }
+  header p { color: var(--muted); font-size: 15px; max-width: 700px; line-height: 1.5; margin: 0 0 4px; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px; font-size: 13px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .dot.ok { background: #2e7d32; }
+  .dot.gap { background: #b86e00; }
+
+  section.leg { max-width: 1100px; margin: 0 auto; padding: 8px 24px 8px; }
+  section.leg h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 32px 0 14px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; max-width: 1100px; margin: 0 auto; padding: 0 24px 24px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    overflow: hidden; display: flex; flex-direction: column; text-decoration: none; color: inherit;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+  .thumb { width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top; background: #fff; border-bottom: 1px solid var(--border); }
+  .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .title { font-size: 15px; font-weight: 600; }
+  .desc { font-size: 13px; color: var(--muted); line-height: 1.4; flex: 1; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+  .badge { font-size: 11px; background: var(--badge-bg); color: var(--badge-text); padding: 2px 8px; border-radius: 10px; font-weight: 600; }
+  .badge.gap { background: var(--gap-bg); color: var(--gap-text); }
+  footer { max-width: 1100px; margin: 0 auto; padding: 24px; color: var(--muted); font-size: 13px; }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Project Lab</h1>
+  <p>23 additional projects from the backend, frontend, cloud, and AI portfolios — each with a
+  real screenshot and a short README. The 4 flagship projects (full live deployments) live
+  separately; this is everything else.</p>
+  <div class="legend">
+    <span><span class="dot ok"></span> fully live in this environment</span>
+    <span><span class="dot gap"></span> partial — see note (missing tool, finish at home)</span>
+  </div>
+</header>
+
+<section class="leg">
+  <h2>API / Backend (.NET)</h2>
+</section>
+<div class="grid">
+
+  <a class="card" href="projects/api-01-auth-rbac/README.md">
+    <img class="thumb" src="projects/api-01-auth-rbac/screenshot.png">
+    <div class="body">
+      <div class="title">Auth & RBAC Service</div>
+      <div class="desc">JWT + refresh tokens, role/permission-based access control, SSO.</div>
+      <div class="badges"><span class="badge">ASP.NET Core</span><span class="badge">SQL Server</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="projects/api-01b-abac-policy-engine/README.md">
+    <img class="thumb" src="projects/api-01b-abac-policy-engine/screenshot.png">
+    <div class="body">
+      <div class="title">ABAC Policy Engine</div>
+      <div class="desc">Data-driven attribute-based access control with a "why" explain endpoint.</div>
+      <div class="badges"><span class="badge">ASP.NET Core</span><span class="badge">SQL Server</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="projects/api-02-inventory-api/README.md">
+    <img class="thumb" src="projects/api-02-inventory-api/screenshot.png">
+    <div class="body">
+      <div class="title">Inventory API</div>
+      <div class="desc">Paging/filtering/sorting, FluentValidation, v1/v2 versioning, soft delete.</div>
+      <div class="badges"><span class="badge">ASP.NET Core</span><span class="badge">SQL Server</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="projects/api-03-db-design-optimization/README.md">
+    <img class="thumb" src="projects/api-03-db-design-optimization/screenshot.png">
+    <div class="body">
+      <div class="title">Order DB (Design & Optimization)</div>
+      <div class="desc">Schema normalization, N+1 fix, measured before/after indexing benchmark.</div>
+      <div class="badges"><span class="badge">ASP.NET Core</span><span class="badge">SQL Server</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="projects/api-04-url-shortener-caching/README.md">
+    <img class="thumb" src="projects/api-04-url-shortener-caching/screenshot.png">
+    <div class="body">
+      <div class="title">URL Shortener (Caching)</div>
+      <div class="desc">Cache-aside pattern, invalidation, negative caching, measured benchmarks.</div>
+      <div class="badges"><span class="badge">ASP.NET Core</span><span class="badge">Redis</span><span class="badge gap">Redis unavailable here</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="projects/api-05-report-jobs/README.md">
+    <img class="thumb" src="projects/api-05-report-jobs/screenshot.png">
+    <div class="body">
+      <div class="title">Report Jobs (Background Processing)</div>
+      <div class="desc">Hangfire fire-and-forget/recurring/scheduled jobs, retry simulation, live dashboard.</div>
+      <div class="badges"><span class="badge">ASP.NET Core</span><span class="badge">Hangfire</span><span class="badge">Angular</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="projects/api-06-order-events/README.md">
+    <img class="thumb" src="projects/api-06-order-events/screenshot.png">
+    <div class="body">
+      <div class="title">Order Events (RabbitMQ Pub/Sub)</div>
+      <div class="desc">One event fans out to 3 consumers, delayed retries, dead-letter queue.</div>
+      <div class="badges"><span class="badge">ASP.NET Core</span><span class="badge">RabbitMQ</span><span class="badge gap">RabbitMQ unavailable here</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="projects/api-08-payments-webhooks/README.md">
+    <img class="thumb" src="projects/api-08-payments-webhooks/screenshot.png">
+    <div class="body">
+      <div class="title">Little India Store (Payments & Webhooks)</div>
+      <div class="desc">Stripe Checkout, idempotency, HMAC webhook signature verification.</div>
+      <div class="badges"><span class="badge">ASP.NET Core</span><span class="badge">Angular</span><span class="badge">Stripe</span><span class="badge gap">no live Stripe keys here</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="projects/api-09-rate-limited-api/README.md">
+    <img class="thumb" src="projects/api-09-rate-limited-api/screenshot.png">
+    <div class="body">
+      <div class="title">Public Recipes API (Rate Limiting)</div>
+      <div class="desc">API-key auth, tiered Redis rate limiting, OWASP API Top 10 mapped.</div>
+      <div class="badges"><span class="badge">ASP.NET Core</span><span class="badge">Redis</span><span class="badge gap">Redis unavailable here</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="projects/api-10-microservices/README.md">
+    <img class="thumb" src="projects/api-10-microservices/screenshot.png">
+    <div class="body">
+      <div class="title">Tiffin Express (Microservices)</div>
+      <div class="desc">4 .NET services behind a YARP gateway, RabbitMQ events, distributed tracing.</div>
+      <div class="badges"><span class="badge">ASP.NET Core</span><span class="badge">YARP</span><span class="badge">RabbitMQ</span><span class="badge gap">partial — no Docker/RabbitMQ here</span></div>
+    </div>
+  </a>
+
+</div>
+
+<section class="leg">
+  <h2>UI / Frontend</h2>
+</section>
+<div class="grid">
+
+  <a class="card" href="projects/ui-02-admin-portal-rbac/README.md">
+    <img class="thumb" src="projects/ui-02-admin-portal-rbac/screenshot.png">
+    <div class="body">
+      <div class="title">Admin Portal (RBAC Navigation)</div>
+      <div class="desc">Lazy routes, route guards, nav that reshapes by role.</div>
+      <div class="badges"><span class="badge">Angular</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="projects/ui-03-onboarding-wizard/README.md">
+    <img class="thumb" src="projects/ui-03-onboarding-wizard/screenshot.png">
+    <div class="body">
+      <div class="title">Loan Onboarding Wizard</div>
+      <div class="desc">5-step reactive form wizard with cross-field/step validators.</div>
+      <div class="badges"><span class="badge">Angular</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="projects/ui-04-cart-state-management/README.md">
+    <img class="thumb" src="projects/ui-04-cart-state-management/screenshot.png">
+    <div class="body">
+      <div class="title">Indian Bazaar (Cart State)</div>
+      <div class="desc">Storefront + cart built on Angular Signals, promo codes, localStorage.</div>
+      <div class="badges"><span class="badge">Angular</span><span class="badge">Signals</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="projects/ui-05-inventory-dashboard/README.md">
+    <img class="thumb" src="projects/ui-05-inventory-dashboard/screenshot.png">
+    <div class="body">
+      <div class="title">Inventory Dashboard</div>
+      <div class="desc">HTTP interceptors, debounced search, IntersectionObserver infinite scroll.</div>
+      <div class="badges"><span class="badge">Angular</span><span class="badge">Express</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="projects/ui-06-analytics-dashboard/README.md">
+    <img class="thumb" src="projects/ui-06-analytics-dashboard/screenshot.png">
+    <div class="body">
+      <div class="title">Sales Analytics Dashboard</div>
+      <div class="desc">Chart.js charts, cross-linked filters, sortable table, CSV export.</div>
+      <div class="badges"><span class="badge">Angular</span><span class="badge">Chart.js</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="projects/ui-07-live-order-tracker/README.md">
+    <img class="thumb" src="projects/ui-07-live-order-tracker/screenshot.png">
+    <div class="body">
+      <div class="title">Live Order Tracker</div>
+      <div class="desc">Server auto-progressing orders synced live across tabs via Socket.io.</div>
+      <div class="badges"><span class="badge">React</span><span class="badge">Socket.io</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="projects/ui-08-performance-optimization/README.md">
+    <img class="thumb" src="projects/ui-08-performance-optimization/screenshot.png">
+    <div class="body">
+      <div class="title">Performance Optimization Case Study</div>
+      <div class="desc">10k-row virtual scroll + OnPush vs unoptimized, SSR, real Lighthouse deltas.</div>
+      <div class="badges"><span class="badge">Angular</span><span class="badge">SSR</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="projects/ui-09-accessible-responsive-theming/README.md">
+    <img class="thumb" src="projects/ui-09-accessible-responsive-theming/screenshot.png">
+    <div class="body">
+      <div class="title">Accessible, Responsive, Themed Portal</div>
+      <div class="desc">axe-core/Lighthouse audited, dark mode, Playwright E2E + CI.</div>
+      <div class="badges"><span class="badge">Angular</span><span class="badge">axe-core</span><span class="badge">Playwright</span></div>
+    </div>
+  </a>
+
+</div>
+
+<section class="leg">
+  <h2>Cloud / DevOps</h2>
+</section>
+<div class="grid">
+
+  <a class="card" href="projects/cloud-01-report-jobs/README.md">
+    <img class="thumb" src="projects/cloud-01-report-jobs/screenshot.png">
+    <div class="body">
+      <div class="title">Report Jobs (Cloud-Hardened)</div>
+      <div class="desc">Same app as the API version, plus Docker, Kubernetes manifests, CI gates.</div>
+      <div class="badges"><span class="badge">Docker</span><span class="badge">Kubernetes</span><span class="badge gap">no Docker/cluster here</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="projects/cloud-serverless-order-events/README.md">
+    <img class="thumb" src="projects/cloud-serverless-order-events/screenshot.png">
+    <div class="body">
+      <div class="title">Serverless Order Events (in progress)</div>
+      <div class="desc">Intended Lambda-style rework — honestly, conversion hasn't started yet.</div>
+      <div class="badges"><span class="badge">RabbitMQ</span><span class="badge gap">conversion not started</span></div>
+    </div>
+  </a>
+
+</div>
+
+<section class="leg">
+  <h2>AI</h2>
+</section>
+<div class="grid">
+
+  <a class="card" href="projects/ai-02-inventory-ai/README.md">
+    <img class="thumb" src="projects/ai-02-inventory-ai/screenshot.png">
+    <div class="body">
+      <div class="title">Inventory AI</div>
+      <div class="desc">Claude-powered NL product search, AI low-stock summaries, categorization.</div>
+      <div class="badges"><span class="badge">ASP.NET Core</span><span class="badge">Claude</span><span class="badge gap">no live key used (cost-conscious)</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="projects/ai-03-demand-forecast/README.md">
+    <img class="thumb" src="projects/ai-03-demand-forecast/screenshot.png">
+    <div class="body">
+      <div class="title">Demand Forecast API</div>
+      <div class="desc">ML.NET regression model predicting units sold — zero external dependencies.</div>
+      <div class="badges"><span class="badge">ASP.NET Core</span><span class="badge">ML.NET</span></div>
+    </div>
+  </a>
+
+  <a class="card" href="projects/ai-04-llm-provider-playground/README.md">
+    <img class="thumb" src="projects/ai-04-llm-provider-playground/screenshot.png">
+    <div class="body">
+      <div class="title">LLM Provider Playground</div>
+      <div class="desc">One interface, three real providers — Groq, Gemini, Anthropic.</div>
+      <div class="badges"><span class="badge">ASP.NET Core</span><span class="badge">Groq/Gemini/Anthropic</span><span class="badge gap">no live calls made (cost-conscious)</span></div>
+    </div>
+  </a>
+
+</div>
+
+<footer>
+  Full plan, status, and tool-availability notes in <a href="ROADMAP.md">ROADMAP.md</a>.
+</footer>
+
+</body>
+</html>
